@@ -226,19 +226,6 @@ const QUESTION_PAIRS = [
   }
 ];
 
-const EXTRA_CHAOTIC_QUESTIONS = [
-  "What is your go-to excuse when you want to cancel plans at the last minute?",
-  "How many consecutive hours have you spent binge-watching a show?",
-  "What is the most ridiculous secret you've kept from your parents?",
-  "What is the worst purchase you've ever made while online shopping?",
-  "What is something you act like you understand but actually have no clue about?",
-  "What is the funniest thing you've ever heard someone say in their sleep?",
-  "What is a lie you tell people so they think you have your life together?",
-  "What is the most awkward text message you've ever sent to the wrong person?",
-  "What is your guilty pleasure song that you only sing loudly in the car?",
-  "What is something silly you used to believe as a young child?"
-];
-
 export default function App() {
   // --- Auth State ---
   const [user, setUser] = useState(null);
@@ -494,48 +481,16 @@ export default function App() {
     }
 
     const randomPair = QUESTION_PAIRS[Math.floor(Math.random() * QUESTION_PAIRS.length)];
-    const isChaoticRound = Math.random() < 0.35;
-    
-    let imposterIds = [];
-    let isAllImposters = false;
-    let customQuestionsMap = {};
-
     const shuffledPlayerIds = [...playersList].map(p => p.id).sort(() => Math.random() - 0.5);
-
-    if (!isChaoticRound) {
-      imposterIds = [shuffledPlayerIds[0]];
-    } else {
-      const minImposters = 2;
-      const possibleCounts = [];
-      for (let i = minImposters; i <= playersList.length; i++) {
-        possibleCounts.push(i);
-      }
-      
-      const numImposters = possibleCounts[Math.floor(Math.random() * possibleCounts.length)];
-      imposterIds = shuffledPlayerIds.slice(0, numImposters);
-
-      if (numImposters === playersList.length) {
-        isAllImposters = true;
-        const pool = [
-          randomPair.imposter,
-          ...QUESTION_PAIRS.map(qp => qp.imposter),
-          ...EXTRA_CHAOTIC_QUESTIONS
-        ].sort(() => Math.random() - 0.5);
-
-        playersList.forEach((p, idx) => {
-          customQuestionsMap[p.id] = pool[idx % pool.length];
-        });
-      }
-    }
+    const imposterIds = [shuffledPlayerIds[0]];
 
     await updateDoc(getRoomRef(roomCode), {
       status: 'GAME',
       stage: 'ANSWERING',
       currentRound: (roomData.currentRound || 0) + 1,
-      isChaoticRound,
-      isAllImposters,
       questionPair: randomPair,
-      customQuestionsMap,
+      isAllImposters: false,
+      customQuestionsMap: {},
       imposterIds,
       answers: {},
       votes: {}
@@ -805,7 +760,7 @@ export default function App() {
               <div className="font-semibold text-slate-200 flex items-center gap-1.5">
                 <HelpCircle className="w-4 h-4 text-purple-400" /> How to Play:
               </div>
-              <p>Everyone receives secret questions. The host reveals the main question, and players debate who got a different question. Watch out for random chaotic rounds where everyone could be an imposter!</p>
+              <p>Everyone receives a secret question. One player gets a different question, and the group debates who the imposter is.</p>
             </div>
           </div>
         )}
@@ -843,8 +798,8 @@ export default function App() {
               </div>
 
               <div className="p-3.5 bg-purple-950/30 border border-purple-500/30 rounded-2xl text-xs text-purple-300 flex items-center gap-2">
-                <Flame className="w-5 h-5 text-pink-400 flex-shrink-0 animate-bounce" />
-                <span>Chaotic Rounds are active! Any round could randomly feature multiple imposters or an all-imposter standoff!</span>
+                <Flame className="w-5 h-5 text-pink-400 flex-shrink-0" />
+                <span>Each round has exactly one imposter.</span>
               </div>
             </div>
 
