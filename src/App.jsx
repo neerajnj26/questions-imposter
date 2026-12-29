@@ -47,182 +47,182 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// --- Comprehensive & Non-Linear Question Pairs & Banks ---
+// --- Question pairs ---
 const QUESTION_PAIRS = [
   {
     id: 1,
-    majority: "At what age did you first have sex?",
-    imposter: "At what age did you first masturbate?"
+    majority: "What petty inconvenience would turn you into a supervillain?",
+    imposter: "What would your supervillain name be?"
   },
   {
     id: 2,
-    majority: "How many 10-year-olds could you realistically take on in a fight?",
-    imposter: "How many chicken nuggets could you eat in one sitting?"
+    majority: "What would your ghost haunt people over?",
+    imposter: "What would your ghost refuse to haunt?"
   },
   {
     id: 3,
-    majority: "What is something you should NEVER bring to a funeral?",
-    imposter: "What is something you always bring on a romantic first date?"
+    majority: "What useless item would you bring to a zombie apocalypse?",
+    imposter: "What useless skill would you bring to a zombie apocalypse?"
   },
   {
     id: 4,
-    majority: "What is the worst thing you could say right after kissing someone?",
-    imposter: "What is the most honest thing you could say to your boss?"
+    majority: "What animal would be the worst roommate?",
+    imposter: "What animal would be the worst coworker?"
   },
   {
     id: 5,
-    majority: "What is something you only do when you are completely alone in your room?",
-    imposter: "What is your favorite healthy morning routine habit?"
+    majority: "What suspicious object would you keep in a secret lair?",
+    imposter: "What suspicious object would you keep in your desk drawer?"
   },
   {
     id: 6,
-    majority: "What’s something you’d be mortified if your parents walked in on you doing?",
-    imposter: "What’s your favorite guilty pleasure activity on a lazy Sunday afternoon?"
+    majority: "What ridiculous thing would your fan club be obsessed with?",
+    imposter: "What ridiculous thing would your fan club use as its mascot?"
   },
   {
     id: 7,
-    majority: "What is the weirdest thing you've ever done while completely drunk?",
-    imposter: "What is a fun team-building activity you did at work or school?"
+    majority: "What harmless reason would get you banned from a store?",
+    imposter: "What harmless reason would get you banned from a museum?"
   },
   {
     id: 8,
-    majority: "If you got arrested tomorrow, what would your friends automatically assume it was for?",
-    imposter: "What is a hidden talent or hobby you are secretly super proud of?"
+    majority: "What would you change first if you became mayor for a day?",
+    imposter: "What ridiculous rule would you make if you became mayor for a day?"
   },
   {
     id: 9,
-    majority: "What is something you've lied about on a first date?",
-    imposter: "What is a major accomplishment listed on your resume?"
+    majority: "What useless superpower would you secretly want?",
+    imposter: "What useless superpower would be the most annoying?"
   },
   {
     id: 10,
-    majority: "What object in your house would be hardest to explain if someone found it in your bag?",
-    imposter: "What is an essential item you never travel without?"
+    majority: "What would you name a boat you absolutely should not own?",
+    imposter: "What would you name a haunted boat?"
   },
   {
     id: 11,
-    majority: "What is the quickest way to ruin a wedding reception?",
-    imposter: "What is the best way to get a party started?"
+    majority: "What would you say to convince a ghost to leave?",
+    imposter: "What would a ghost say to convince you to leave?"
   },
   {
     id: 12,
-    majority: "How long could you survive naked in the Amazon Rainforest?",
-    imposter: "How long can you comfortably go without checking your phone?"
+    majority: "What meal would you serve an alien visiting Earth?",
+    imposter: "What Earth snack would you warn an alien not to try?"
   },
   {
     id: 13,
-    majority: "What body part would you willingly sacrifice for $1,000,000?",
-    imposter: "What household appliance could you live without for a year?"
+    majority: "What object on your desk makes you look suspicious?",
+    imposter: "What object in your home makes you look suspicious?"
   },
   {
     id: 14,
-    majority: "What is the most embarrassing place you've ever thrown up?",
-    imposter: "What is your absolute favorite vacation destination?"
+    majority: "Which fictional villain would give the worst life advice?",
+    imposter: "What terrible advice would a fictional villain give you?"
   },
   {
     id: 15,
-    majority: "What is a pickup line that will instantly get you blocked?",
-    imposter: "What is a motivational quote that actually inspires you?"
+    majority: "What would the title of your wildly inaccurate autobiography be?",
+    imposter: "What would the most embarrassing chapter of your autobiography be called?"
   },
   {
     id: 16,
-    majority: "What is something you would do if you were invisible for 24 hours?",
-    imposter: "What is the first thing you'd do if you won the lottery today?"
+    majority: "What excuse would you use for being late if honesty didn't matter?",
+    imposter: "What is the least believable excuse for being late?"
   },
   {
     id: 17,
-    majority: "What's the worst reason to break up with someone?",
-    imposter: "What is your biggest minor pet peeve about roommates?"
+    majority: "What tiny rule would you break just because it exists?",
+    imposter: "What tiny rule would you enforce with unreasonable passion?"
   },
   {
     id: 18,
-    majority: "What is the worst thing to whisper in someone's ear on a crowded subway?",
-    imposter: "What is a nice compliment you love receiving from strangers?"
+    majority: "What item would you bring to make an awkward conversation worse?",
+    imposter: "What question would you ask to make an awkward conversation worse?"
   },
   {
     id: 19,
-    majority: "What sounds like an insult, but is actually a compliment?",
-    imposter: "What is the funniest nickname you’ve ever had?"
+    majority: "Who would be the worst person to get stuck in an elevator with?",
+    imposter: "What would be the worst thing to happen while stuck in an elevator?"
   },
   {
     id: 20,
-    majority: "What is something you secretly enjoy doing in public that people judge you for?",
-    imposter: "What is your favorite way to exercise or stay active?"
+    majority: "What tiny detail would make you distrust a restaurant?",
+    imposter: "What tiny detail would make you leave a restaurant immediately?"
   },
   {
     id: 21,
-    majority: "What's the most illegal thing you think you could get away with?",
-    imposter: "What's the most daring thrill-seeking activity on your bucket list?"
+    majority: "What would be the most alarming thing to see in someone's search history?",
+    imposter: "What search would you regret making on a shared computer?"
   },
   {
     id: 22,
-    majority: "What is the worst thing to say during a job interview?",
-    imposter: "What is the worst thing to say when meeting your partner's parents?"
+    majority: "What toast would make a wedding reception deeply uncomfortable?",
+    imposter: "What toast would make a birthday party deeply uncomfortable?"
   },
   {
     id: 23,
-    majority: "What's the strangest place you've ever fallen asleep?",
-    imposter: "Where is the coziest place to read a book on a rainy day?"
+    majority: "What animal would be the most suspicious CEO?",
+    imposter: "What animal would be the most suspicious detective?"
   },
   {
     id: 24,
-    majority: "What is something you spend way too much money on each month?",
-    imposter: "What is something you think everyone should invest in?"
+    majority: "What object in your home is definitely cursed?",
+    imposter: "What object in your home is definitely haunted?"
   },
   {
     id: 25,
-    majority: "What is a secret red flag you look out for when meeting new people?",
-    imposter: "What is an instant green flag that makes you like someone immediately?"
+    majority: "What job would you be terrible at but insist you could do?",
+    imposter: "What job would you be mysteriously good at?"
   },
   {
     id: 26,
-    majority: "What would your last meal be on death row?",
-    imposter: "What is your absolute favorite comfort food after a hard day?"
+    majority: "What petty feud would you start with a neighbor?",
+    imposter: "What petty feud would you continue for years?"
   },
   {
     id: 27,
-    majority: "What is the worst advice a friend has ever given you?",
-    imposter: "What is the best piece of wisdom you've ever received from a mentor?"
+    majority: "Which fictional character would you never trust with your house keys?",
+    imposter: "Which fictional character would you never trust with your secrets?"
   },
   {
     id: 28,
-    majority: "What is a weird habit you have while taking a shower?",
-    imposter: "What is your exact night routine before sleeping?"
+    majority: "What is the worst thing to discover under a hotel bed?",
+    imposter: "What is the worst thing to discover in a hotel closet?"
   },
   {
     id: 29,
-    majority: "What is the worst thing to find in your fast food burger?",
-    imposter: "What is your favorite topping to add to a pizza?"
+    majority: "What would the title of a documentary about your family be?",
+    imposter: "What would the title of the most dramatic episode be?"
   },
   {
     id: 30,
-    majority: "What is a rule you break on a regular basis?",
-    imposter: "What is a personal rule you religiously stick to every day?"
+    majority: "What ridiculous apocalypse would you somehow survive?",
+    imposter: "What ridiculous apocalypse would defeat you immediately?"
   },
   {
     id: 31,
-    majority: "What is something you would do for $100,000 in front of all your friends?",
-    imposter: "What is your favorite dares or party challenge you've completed?"
+    majority: "What snack would you use to bribe a security guard?",
+    imposter: "What snack would you accept as a suspicious bribe?"
   },
   {
     id: 32,
-    majority: "What is something you do completely naked when no one is home?",
-    imposter: "What is the very first thing you do when you wake up in the morning?"
+    majority: "What would you ask a fortune teller about your future?",
+    imposter: "What would you hope a fortune teller predicts about your future?"
   },
   {
     id: 33,
-    majority: "What is the longest you've gone without showering?",
-    imposter: "How long can you comfortably go without checking social media?"
+    majority: "What would be the worst song to play in an elevator?",
+    imposter: "What would be the worst song to play at your dramatic entrance?"
   },
   {
     id: 34,
-    majority: "What is the worst place to accidentally let out a loud fart?",
-    imposter: "What is the worst place to have your phone ring on loud?"
+    majority: "What is the least helpful thing to bring on a first date?",
+    imposter: "What is the least helpful advice to give before a first date?"
   },
   {
     id: 35,
-    majority: "What is a fetish or kink you think is super overrated?",
-    imposter: "What is a popular fashion trend you think is ridiculous?"
+    majority: "What would your evil twin steal from you first?",
+    imposter: "What lie would your evil twin tell about you?"
   }
 ];
 
