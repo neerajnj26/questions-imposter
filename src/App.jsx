@@ -51,178 +51,393 @@ const db = getFirestore(app);
 const QUESTION_PAIRS = [
   {
     id: 1,
-    majority: "What petty inconvenience would turn you into a supervillain?",
-    imposter: "What would your supervillain name be?"
+    majority: "What food would you eat with one hand at a picnic?",
+    imposter: "What food would you pack for a bumpy bus ride?"
   },
   {
     id: 2,
-    majority: "What would your ghost haunt people over?",
-    imposter: "What would your ghost refuse to haunt?"
+    majority: "What topping improves a plain baked potato?",
+    imposter: "What topping would you pile onto nachos?"
   },
   {
     id: 3,
-    majority: "What useless item would you bring to a zombie apocalypse?",
-    imposter: "What useless skill would you bring to a zombie apocalypse?"
+    majority: "What dessert would you eat straight from the fridge?",
+    imposter: "What dessert would you take to a picnic?"
   },
   {
     id: 4,
-    majority: "What animal would be the worst roommate?",
-    imposter: "What animal would be the worst coworker?"
+    majority: "What drink would you order after being out in the rain?",
+    imposter: "What drink would you serve with a plate of cookies?"
   },
   {
     id: 5,
-    majority: "What suspicious object would you keep in a secret lair?",
-    imposter: "What suspicious object would you keep in your desk drawer?"
+    majority: "What fruit would you bring to a potluck?",
+    imposter: "What fruit would you eat without a knife or fork?"
   },
   {
     id: 6,
-    majority: "What ridiculous thing would your fan club be obsessed with?",
-    imposter: "What ridiculous thing would your fan club use as its mascot?"
+    majority: "What food would you buy at a carnival?",
+    imposter: "What food would you choose as a reward after a long walk?"
   },
   {
     id: 7,
-    majority: "What harmless reason would get you banned from a store?",
-    imposter: "What harmless reason would get you banned from a museum?"
+    majority: "What breakfast food would you eat for dinner?",
+    imposter: "What breakfast food would you serve at a birthday brunch?"
   },
   {
     id: 8,
-    majority: "What would you change first if you became mayor for a day?",
-    imposter: "What ridiculous rule would you make if you became mayor for a day?"
+    majority: "What snack would you keep in your desk drawer?",
+    imposter: "What snack would you bring to a quiet movie theater?"
   },
   {
     id: 9,
-    majority: "What useless superpower would you secretly want?",
-    imposter: "What useless superpower would be the most annoying?"
+    majority: "What animal would make the strangest roommate?",
+    imposter: "What animal would make the funniest alarm clock?"
   },
   {
     id: 10,
-    majority: "What would you name a boat you absolutely should not own?",
-    imposter: "What would you name a haunted boat?"
+    majority: "What animal would you put in charge of guarding a picnic?",
+    imposter: "What animal would you ask to pick the best picnic spot?"
   },
   {
     id: 11,
-    majority: "What would you say to convince a ghost to leave?",
-    imposter: "What would a ghost say to convince you to leave?"
+    majority: "What animal would you want on your hide-and-seek team?",
+    imposter: "What animal would you send to find a lost sock?"
   },
   {
     id: 12,
-    majority: "What meal would you serve an alien visiting Earth?",
-    imposter: "What Earth snack would you warn an alien not to try?"
+    majority: "What animal would make a convincing librarian?",
+    imposter: "What animal would make a convincing newsreader?"
   },
   {
     id: 13,
-    majority: "What object on your desk makes you look suspicious?",
-    imposter: "What object in your home makes you look suspicious?"
+    majority: "What animal would make the best dance partner?",
+    imposter: "What animal would put on the funniest talent show act?"
   },
   {
     id: 14,
-    majority: "Which fictional villain would give the worst life advice?",
-    imposter: "What terrible advice would a fictional villain give you?"
+    majority: "What animal would you cast as a superhero?",
+    imposter: "What animal would you cast as a detective?"
   },
   {
     id: 15,
-    majority: "What would the title of your wildly inaccurate autobiography be?",
-    imposter: "What would the most embarrassing chapter of your autobiography be called?"
+    majority: "What animal would look funniest in a tiny raincoat?",
+    imposter: "What animal would look funniest carrying an umbrella?"
   },
   {
     id: 16,
-    majority: "What excuse would you use for being late if honesty didn't matter?",
-    imposter: "What is the least believable excuse for being late?"
+    majority: "What animal would be best at a staring contest?",
+    imposter: "What animal would make the most intimidating referee?"
   },
   {
     id: 17,
-    majority: "What tiny rule would you break just because it exists?",
-    imposter: "What tiny rule would you enforce with unreasonable passion?"
+    majority: "What item would you grab to make a sign in a hurry?",
+    imposter: "What item would you grab to keep score at a party?"
   },
   {
     id: 18,
-    majority: "What item would you bring to make an awkward conversation worse?",
-    imposter: "What question would you ask to make an awkward conversation worse?"
+    majority: "What kitchen item would you use as a drum?",
+    imposter: "What kitchen item would you hold up as a pretend trophy?"
   },
   {
     id: 19,
-    majority: "Who would be the worst person to get stuck in an elevator with?",
-    imposter: "What would be the worst thing to happen while stuck in an elevator?"
+    majority: "What thing from your desk would you use to hold a door open?",
+    imposter: "What thing from your desk would you use to stop papers from blowing away?"
   },
   {
     id: 20,
-    majority: "What tiny detail would make you distrust a restaurant?",
-    imposter: "What tiny detail would make you leave a restaurant immediately?"
+    majority: "What would you grab to build the roof of a blanket fort?",
+    imposter: "What would you grab to make an uncomfortable chair softer?"
   },
   {
     id: 21,
-    majority: "What would be the most alarming thing to see in someone's search history?",
-    imposter: "What search would you regret making on a shared computer?"
+    majority: "What item would you take from the kitchen to water a plant?",
+    imposter: "What item would you take from the kitchen to scoop ice?"
   },
   {
     id: 22,
-    majority: "What toast would make a wedding reception deeply uncomfortable?",
-    imposter: "What toast would make a birthday party deeply uncomfortable?"
+    majority: "What would you wear to keep the sun out of your eyes?",
+    imposter: "What would you wear if you had to leave home with messy hair?"
   },
   {
     id: 23,
-    majority: "What animal would be the most suspicious CEO?",
-    imposter: "What animal would be the most suspicious detective?"
+    majority: "What item would you take from a desk to fix a torn drawing?",
+    imposter: "What item would you take from a desk to hang a birthday card?"
   },
   {
     id: 24,
-    majority: "What object in your home is definitely cursed?",
-    imposter: "What object in your home is definitely haunted?"
+    majority: "What household object could double as a pretend trophy?",
+    imposter: "What household object could double as a pretend microphone?"
   },
   {
     id: 25,
-    majority: "What job would you be terrible at but insist you could do?",
-    imposter: "What job would you be mysteriously good at?"
+    majority: "Where would you wait indoors if you arrived an hour early?",
+    imposter: "Where would you look for a seat after carrying a heavy bag?"
   },
   {
     id: 26,
-    majority: "What petty feud would you start with a neighbor?",
-    imposter: "What petty feud would you continue for years?"
+    majority: "Where would you go to hear live music?",
+    imposter: "Where would you go to meet a friend who loves to dance?"
   },
   {
     id: 27,
-    majority: "Which fictional character would you never trust with your house keys?",
-    imposter: "Which fictional character would you never trust with your secrets?"
+    majority: "Where would you take someone who loves people-watching?",
+    imposter: "Where would you take someone who loves window-shopping?"
   },
   {
     id: 28,
-    majority: "What is the worst thing to discover under a hotel bed?",
-    imposter: "What is the worst thing to discover in a hotel closet?"
+    majority: "Where would you set a scene in which someone loses a shoe?",
+    imposter: "Where would you set a scene in which everyone has wet socks?"
   },
   {
     id: 29,
-    majority: "What would the title of a documentary about your family be?",
-    imposter: "What would the title of the most dramatic episode be?"
+    majority: "Where would you go for a quiet walk?",
+    imposter: "Where would you go to test a new pair of walking shoes?"
   },
   {
     id: 30,
-    majority: "What ridiculous apocalypse would you somehow survive?",
-    imposter: "What ridiculous apocalypse would defeat you immediately?"
+    majority: "Where would you go to buy a last-minute gift?",
+    imposter: "Where would you go to escape a sudden downpour?"
   },
   {
     id: 31,
-    majority: "What snack would you use to bribe a security guard?",
-    imposter: "What snack would you accept as a suspicious bribe?"
+    majority: "Where would you take the funniest class photo?",
+    imposter: "Where would you film a low-budget superhero scene?"
   },
   {
     id: 32,
-    majority: "What would you ask a fortune teller about your future?",
-    imposter: "What would you hope a fortune teller predicts about your future?"
+    majority: "Where would you hide a note for someone at home?",
+    imposter: "Where would you look for a snack someone had saved for later?"
   },
   {
     id: 33,
-    majority: "What would be the worst song to play in an elevator?",
-    imposter: "What would be the worst song to play at your dramatic entrance?"
+    majority: "How many hours would you spend building a blanket fort (1–10)?",
+    imposter: "How many hours would you spend decorating a room for a surprise party (1–10)?"
   },
   {
     id: 34,
-    majority: "What is the least helpful thing to bring on a first date?",
-    imposter: "What is the least helpful advice to give before a first date?"
+    majority: "From 1 to 10, how many pillows would you put on a guest bed?",
+    imposter: "From 1 to 10, how many pillows would you use to block light under a door?"
   },
   {
     id: 35,
-    majority: "What would your evil twin steal from you first?",
-    imposter: "What lie would your evil twin tell about you?"
+    majority: "From 1 to 10 minutes, how long would you spend choosing a song for karaoke?",
+    imposter: "From 1 to 10 minutes, how long would you spend rehearsing the first line?"
+  },
+  {
+    id: 36,
+    majority: "From 1 to 10, how many chairs would you set out for a game night?",
+    imposter: "From 1 to 10, how many chairs would you use to make a pretend train?"
+  },
+  {
+    id: 37,
+    majority: "From 1 to 10, how many crackers would you put on a snack plate for yourself?",
+    imposter: "From 1 to 10, how many crackers would you trust yourself to stack without knocking them over?"
+  },
+  {
+    id: 38,
+    majority: "From 1 to 10 days, how long would you give yourself to decide on a costume?",
+    imposter: "From 1 to 10 days, how long would you give yourself to learn a short dance?"
+  },
+  {
+    id: 39,
+    majority: "From 1 to 10, how many photos would you take on a walk through a new neighborhood?",
+    imposter: "From 1 to 10, how many photos would you take before choosing one for a postcard?"
+  },
+  {
+    id: 40,
+    majority: "From 1 to 10 minutes, how much time would you give each team to build a tower out of cups?",
+    imposter: "From 1 to 10 minutes, how much time would you give each team to invent a handshake?"
+  },
+  {
+    id: 41,
+    majority: "What’s a song you’re embarrassed to admit you like?",
+    imposter: "What’s the worst song you ever heard at a party?"
+  },
+  {
+    id: 42,
+    majority: "What’s a common smell you secretly enjoy?",
+    imposter: "What smell instantly ruins your mood?"
+  },
+  {
+    id: 43,
+    majority: "What's a terrible job you think you'd secretly enjoy?",
+    imposter: "What's a good job you think you'd actually hate?"
+  },
+  {
+    id: 44,
+    majority: "What animal would you choose to reincarnate into to annoy people?",
+    imposter: "What animal would you reincarnate into to make your life easy?"
+  },
+  {
+    id: 45,
+    majority: "What's a food you've never tried but really want to?",
+    imposter: "What's a food you never want to try again?"
+  },
+  {
+    id: 46,
+    majority: "If aliens abducted you, why would they regret it?",
+    imposter: "If aliens abducted you, why would they keep you?"
+  },
+  {
+    id: 47,
+    majority: "What’s something you love but others find annoying?",
+    imposter: "What’s something you find annoying but others love?"
+  },
+  {
+    id: 48,
+    majority: "How many minutes after waking up before you check your phone?",
+    imposter: "How many minutes before a deadline do you actually start working on it?"
+  },
+  {
+    id: 49,
+    majority: "How many days would you survive in a zombie apocalypse?",
+    imposter: "How many episodes can you watch before you fall asleep on the couch?"
+  },
+  {
+    id: 50,
+    majority: "How many socks do you own that have lost their match?",
+    imposter: "How many cables do you have at home that you have no idea what they connect to?"
+  },
+  {
+    id: 51,
+    majority: "How much money would convince you to shave your head right now?",
+    imposter: "How much money would make you sing in front of strangers in the street?"
+  },
+  {
+    id: 52,
+    majority: "On a scale from 1 to 10, how dangerous would you be in a real fight?",
+    imposter: "On a scale from 1 to 10, how good are you at telling when someone is lying to you?"
+  },
+  {
+    id: 53,
+    majority: "How many people would believe you if you said you went to the gym today?",
+    imposter: "How many people would believe you if you said you read a book this month?"
+  },
+  {
+    id: 54,
+    majority: "How many movies have you started and never finished?",
+    imposter: "How many books have you bought just to feel smart owning them?"
+  },
+  {
+    id: 55,
+    majority: "If your bed could talk, what would it say about you?",
+    imposter: "If your fridge could talk, what would it say about you?"
+  },
+  {
+    id: 56,
+    majority: "What would be the worst safe word?",
+    imposter: "What would be the worst password?"
+  },
+  {
+    id: 57,
+    majority: "If you had to seduce someone using only a fruit, which one would you pick?",
+    imposter: "If you had to describe yourself using a fruit, which one would it be?"
+  },
+  {
+    id: 58,
+    majority: "What is something you can say to your partner but not to your pet?",
+    imposter: "What is something you can say to your pet but not to your partner?"
+  },
+  {
+    id: 59,
+    majority: "Describe your ideal lover using only three adjectives.",
+    imposter: "Describe your ideal pizza using only three adjectives."
+  },
+  {
+    id: 60,
+    majority: "What would be written on your tombstone if your ex wrote it?",
+    imposter: "What would be written in your Google review if your ex wrote it?"
+  },
+  {
+    id: 61,
+    majority: "What would be a five-star Google review for the afterlife?",
+    imposter: "What would be a five-star Google review for your hometown?"
+  },
+  {
+    id: 62,
+    majority: "What dish would you prepare to impress a vampire?",
+    imposter: "What dish would you prepare to impress your partner's parents?"
+  },
+  {
+    id: 63,
+    majority: "What excuse would you use to leave an exorcism early?",
+    imposter: "What excuse would you use to leave a family dinner early?"
+  },
+  {
+    id: 64,
+    majority: "What is the most suspicious item to find in a vampire's refrigerator?",
+    imposter: "What is the most suspicious item to find in a vegan's refrigerator?"
+  },
+  {
+    id: 65,
+    majority: "If you had a pet dragon, what would you name it?",
+    imposter: "If you had a pet snail, what would you name it?"
+  },
+  {
+    id: 66,
+    majority: "Which superhero would you invite to your birthday?",
+    imposter: "Which villain would you invite to your birthday?"
+  },
+  {
+    id: 67,
+    majority: "What would you name your own ice cream flavor?",
+    imposter: "What ice cream flavor should be illegal?"
+  },
+  {
+    id: 68,
+    majority: "Which vegetable would win a vegetable talent show?",
+    imposter: "Which vegetable wouldn’t even make it to auditions?"
+  },
+  {
+    id: 69,
+    majority: "What animal would make the best school teacher?",
+    imposter: "What animal would be a terrible school teacher?"
+  },
+  {
+    id: 70,
+    majority: "Which character from Friends has a personality most like yours?",
+    imposter: "Which character from Friends would you absolutely not want to be stuck on a long car ride with?"
+  },
+  {
+    id: 71,
+    majority: "If Tom Hanks wasn't an actor, what job would he have?",
+    imposter: "If Nicolas Cage wasn't an actor, what job would he have?"
+  },
+  {
+    id: 72,
+    majority: "You have to give an Oscar to an actor who has never won one. Who do you give it to?",
+    imposter: "You have to take an Oscar away from someone who has won one. Who do you choose?"
+  },
+  {
+    id: 73,
+    majority: "You are a pirate captain in Pirates of the Caribbean. What is your pirate nickname?",
+    imposter: "You are a pirate captain in Pirates of the Caribbean. What is the name of your cursed ship?"
+  },
+  {
+    id: 74,
+    majority: "What superpower would be most useful for your job?",
+    imposter: "What superpower would cause the most chaos at your job?"
+  },
+  {
+    id: 75,
+    majority: "Describe your job using the title of a horror movie.",
+    imposter: "Describe your job using the title of a family-friendly movie."
+  },
+  {
+    id: 76,
+    majority: "If you were the boss for a day, what one rule would you make?",
+    imposter: "If you could eliminate one rule at your workplace, what would it be?"
+  },
+  {
+    id: 77,
+    majority: "What emoji perfectly sums up your job?",
+    imposter: "What is your most-used emoji when communicating with colleagues?"
+  },
+  {
+    id: 78,
+    majority: "What is your professional spirit animal on a Monday morning?",
+    imposter: "What is your professional spirit animal on a Friday afternoon?"
   }
 ];
 
